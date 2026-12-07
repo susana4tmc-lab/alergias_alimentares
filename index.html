@@ -170,18 +170,18 @@ html,body{background:#fff!important}body>*:not(#poster){display:none!important}b
 .pzc .pzh h1{font-size:24pt}.pzc .pzh p{font-size:12pt}
 .pzno{position:relative;width:24mm;height:24mm;flex:none;display:grid;place-items:center;background:#fff;border-radius:50%;font-size:15mm;line-height:1}
 .pzno::after{content:"";position:absolute;inset:1.5mm;border:2.2mm solid #d32f2f;border-radius:50%;background:linear-gradient(45deg,transparent calc(50% - 1.1mm),#d32f2f calc(50% - 1.1mm),#d32f2f calc(50% + 1.1mm),transparent calc(50% + 1.1mm))}
-.pzt{display:flex;gap:4mm;align-items:stretch;margin:0 0 2mm}.pzt>img{height:42mm;width:auto;max-width:118mm;object-fit:contain;border-radius:3mm;flex:none}
+.pzt{display:flex;gap:4mm;align-items:stretch;margin:0 0 2mm}.pzt>img{height:48mm;width:auto;max-width:118mm;object-fit:contain;border-radius:3mm;flex:none}
 .pzti{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3mm 4mm;border-radius:3mm;border:1.5pt solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}.pzti>p{margin:0;font-size:12pt;font-weight:700;color:var(--c);line-height:1.2}
-.pzfl{display:grid;grid-template-columns:1.4fr 1fr;gap:1mm 4mm;font-size:9.5pt}
-.pzfl div{border-bottom:1pt solid #8a98a3;padding:4.5mm 0 .8mm;white-space:nowrap}.pzfl .w{grid-column:1/-1}
+.pzfl{display:grid;gap:0;font-size:10pt}
+.pzfl div{border-bottom:1pt solid #8a98a3;padding:1.5mm 0 6.5mm;white-space:nowrap;font-size:8.5pt;color:#4a5661}.pzfl .w{grid-column:1/-1}
 .pzc h2{display:flex;align-items:center;gap:2mm;font-size:13pt;margin:2.5mm 0 1.5mm}
-.pzch{display:flex;flex-wrap:wrap;gap:2mm}.pzch span{padding:1.3mm 2.8mm;border-radius:10mm;background:#fdecea;border:1pt solid #e7a39d;font-size:11pt;font-weight:700;color:#7a1712}
+.pzch{display:flex;flex-wrap:wrap;gap:2mm}.pzch span{padding:1.1mm 2.6mm;border-radius:10mm;background:#fdecea;border:1pt solid #e7a39d;font-size:11pt;font-weight:700;color:#7a1712}
 .pzlb{margin:2mm 0 0;font-size:9.5pt;color:#3d4a54}
 .pzru{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.pzru div{display:flex;gap:2mm;align-items:center;padding:1.5mm 2.5mm;border-radius:2.5mm;background:#eef4f1;font-size:10pt;line-height:1.25}.pzru span{font-size:15pt;flex:none}
-.pzsg{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.pzsg div{text-align:center;background:#fdecea;border-radius:2.5mm;padding:2mm}.pzsg img{width:14mm;height:14mm;object-fit:contain}.pzsg p{margin:1mm 0 0;font-size:8.5pt;font-weight:700;line-height:1.2}
+.pzsg{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.pzsg div{display:flex;gap:2mm;align-items:center;background:#fdecea;border-radius:2.5mm;padding:1.5mm 2mm}.pzsg img{width:20mm;height:20mm;object-fit:contain;flex:none}.pzsg p{margin:0;font-size:8.5pt;font-weight:700;line-height:1.2}
 .pzc ol{font-size:11pt;margin:0}.pzc ol li{margin:.8mm 0}
 .pzc .pz112{margin:2.5mm 0;padding:3mm;font-size:18pt}
-.pzc .pzf{margin-top:2mm;padding-top:2mm}.pzc{break-inside:avoid}
+.pzc .pzf{margin-top:2mm;padding-top:2mm}.pzc .pzq{width:19mm;height:19mm}.pzc{break-inside:avoid}
 .pzgo{margin:3mm 0 0;padding:3mm;border-radius:3mm;background:#fff4d6;border:1.2pt solid #f0c541;font-size:12pt;font-weight:700;text-align:center}
 .pzbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:12px 14px;border:2px dashed var(--c);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}
 /* cartaz de contaminação cruzada para a cozinha */
@@ -201,6 +201,22 @@ html,body{background:#fff!important}body>*:not(#poster){display:none!important}b
 .ov .bb{display:flex;gap:8px}.ov .bar button{white-space:nowrap}
 .ov .stage.vid{justify-content:flex-start}.ov .stage video{width:100%;max-height:62dvh;border-radius:14px;background:#000}.ov .stage p.cr{font-size:.85rem;color:var(--mut)}
 .go.vd{background:#2e7d4f}
+/* cartazes das canetas com imagens grandes */
+.pzph{padding:2.5mm 5mm;margin-bottom:3mm}.pzpi{width:26mm;height:26mm;flex:none;background:#fff;border-radius:3mm;display:grid;place-items:center;padding:1.5mm}.pzpi img{max-width:100%;max-height:100%;object-fit:contain}
+.pzpg{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.pzp{border:1.2pt solid #cfd8dc;border-radius:3mm;overflow:hidden;break-inside:avoid;display:flex;flex-direction:column}
+.pzp>img{width:100%;height:32mm;object-fit:contain;background:#fff;padding:1.5mm;border-bottom:1pt solid #e3e8eb}
+.pzp>div:last-child{padding:2mm 2.5mm}.pzp b{display:block;font-size:10.5pt;margin-bottom:.8mm}.pzp p{margin:0;font-size:8.3pt;line-height:1.3}
+.pzp.call{border-color:#b3261e;background:#fdecea}.pz1{height:32mm;display:grid;place-items:center;background:#b3261e;color:#fff;font-size:26pt;font-weight:700}
+.pzp.wide{grid-column:1/-1;flex-direction:row;align-items:center}.pzp.wide>img{width:95mm;height:58mm;border-bottom:0;border-right:1pt solid #e3e8eb;flex:none}.pzp.wide b{font-size:12pt}.pzp.wide p{font-size:10pt}
+.pzkt{display:grid;grid-template-columns:118mm 1fr;gap:4mm;align-items:start;margin:0 0 3mm}.pzkt>img{width:100%;border:1.2pt solid #cfd8dc;border-radius:3mm}
+.pzkt .pzkw{flex-direction:column;align-items:flex-start;gap:1.5mm;font-size:9.5pt;margin:0 0 2mm}.pzkt .pzkw img{width:9mm;height:9mm}
+.pzkt h2{margin:0 0 1.5mm;font-size:12pt}.pzkt ul{margin:0;padding-left:4.5mm;font-size:8.8pt}.pzkt li{margin:0 0 1.5mm}
+.pzk .pzkg{grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.pzk .pzkc{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}.pzk .pzkc>img:first-child{width:100%;height:40mm;border-radius:0}
+.pzk .pzkc>div{padding:2mm}.pzk .pzkc b{font-size:10pt}.pzk .pzkc p{font-size:8.3pt}
+.pzk .pzkc.ok,.pzk .pzkc.no{border-left-width:1.2pt;border-top:2.2mm solid}.pzk .pzkc.ok{border-top-color:#2e7d32}.pzk .pzkc.no{border-top-color:#d32f2f}
+.pzkb{display:grid;grid-template-columns:1fr 1.3fr;gap:3mm;align-items:stretch}.pzkb>div{margin:0!important;display:grid;place-items:center}
 /* canetas a amarelo na página de entrada */
 .row.pen{background:#ffd60a;border-color:#e6bf00;border-left-color:#b38f00;color:#1b1b1b}
 .row.pen>span{background:rgba(255,255,255,.75)}
@@ -313,19 +329,19 @@ celiaca:{t:"DOENÇA CELÍACA (GLÚTEN)",ce:1,f:["Trigo, centeio e cevada","Aveia
 function salaPoster(k){const A=D.find(a=>a.id===k),S=SALA[k],c=COL[k],ce=S.ce;
 const ru=[["🚫","Não partilhar lanches, copos, garrafas nem talheres."],["🧼","Lavar as mãos e limpar as mesas antes e depois de comer."],["🎂","Aniversários e festas: nenhum alimento sem confirmar os ingredientes com a família."],["🏷️","Ler sempre o rótulo. Em caso de dúvida, não dar."]];
 if(S.m)ru.push(["✂️",S.m]);if(ce)ru.push(["🍽️","Não usar a mesma torradeira, tábua ou talheres que tocaram em alimentos com glúten."]);else ru.push(["💉","A caneta de adrenalina acompanha sempre o aluno (visitas e passeios incluídos)."]);
-let h=`<div class="pzt" style="--c:${c}"><img src="${SBAN[k]}" alt="${esc(A.n)}"><div class="pzti"><p>⚠️ Nesta sala há um aluno com ${ce?"doença celíaca":"esta alergia"}</p><div class="pzfl"><div>Nome:</div><div>Turma:</div>${ce?"":'<div class="w">Caneta de adrenalina guardada em:</div>'}<div class="w">Contacto do enc. de educação:</div></div></div></div>
+let h=`<div class="pzt" style="--c:${c}"><img src="${SBAN[k]}" alt="${esc(A.n)}"><div class="pzti"><p>⚠️ Nesta sala há um aluno com ${ce?"doença celíaca":"esta alergia"}</p><div class="pzfl"><div>Nome:</div><div>Turma:</div>${ce?"":'<div>Caneta de adrenalina guardada em:</div>'}<div>Contacto do enc. de educação:</div></div></div></div>
 <h2>⛔ Não pode comer nem tocar</h2><div class="pzch">${S.f.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="pzlb">🏷️ <b>No rótulo:</b> ${esc(S.r)}.</p>
 <h2>🏫 Regras da sala</h2><div class="pzru">${ru.map(([e,t])=>`<div><span>${e}</span>${esc(t)}</div>`).join("")}</div>`;
 if(ce)h+=`<h2>⚠️ Se comer glúten por engano</h2><ol><li>Pode ter dor de barriga, diarreia, vómitos ou mal-estar, por vezes só horas depois.</li><li>Avisar o encarregado de educação e o professor responsável.</li><li>Anotar o que comeu e a que horas.</li></ol><div class="pzgo">🥇 Regra de ouro do celíaco: em caso de dúvida, não dar.</div>`;
-else h+=`<h2>🩺 Sinais de reação grave</h2><div class="pzsg">${SYM.map((g,i)=>`<div><img src="${SI[i]}" alt=""><p>${g.slice(0,3).map(esc).join(" · ")}</p></div>`).join("")}</div>
-<h2>🚨 O que fazer</h2><ol><li><b>Dar logo a caneta de adrenalina</b> na parte de fora da coxa (pode ser por cima da roupa).</li><li><b>Ligar 112</b> e dizer “anafilaxia”.</li><li>Deitar o aluno com as pernas levantadas (sentado se tiver falta de ar). Nunca o deixar sozinho.</li><li>Avisar o encarregado de educação.</li></ol><div class="pz112">📞 Reação grave? Ligue 112</div>`;
+else h+=`<h2>🩺 Sinais de reação grave</h2><div class="pzsg">${[[0,"Dificuldades respiratórias · Pieira"],[2,"Inchaço súbito da língua e da glote (edema) · Urticária"],[3,"Diminuição da pressão arterial · Perda de consciência"]].map(([i,t])=>`<div><img src="${SI[i]}" alt=""><p>${esc(t)}</p></div>`).join("")}</div>
+<h2>🚨 O que fazer</h2><ol><li>Perante <b>falta de ar</b> ou <b>inchaço súbito</b> (língua, glote): <b>dar logo a caneta de adrenalina</b> na parte de fora da coxa (pode ser por cima da roupa).</li><li><b>Ligar 112</b> e dizer “anafilaxia”.</li><li>Deitar o aluno com as pernas levantadas (sentado se tiver falta de ar). Nunca o deixar sozinho.</li><li>Avisar o encarregado de educação.</li></ol><div class="pz112">📞 Reação grave? Ligue 112</div>`;
 return h}
 function cozPoster(){const X=D.find(a=>a.id==="contaminacao"),it=X.s[0][1],hid=X.s[1][1],c=COL.contaminacao;
 const cd=i=>{const[m,b]=CCI.c[i];return`<div class="pzkc ${b}"><img src="${m}" alt=""><img class="bd" src="${CCI[b]}" alt=""><div><b>${b==="ok"?"✔":"✘"} ${CCA[i]}</b><p>${esc(it[i])}</p></div></div>`};
 return`<div class="pzh" style="background:${c}"><img src="${CCI.hero}" alt=""><div><h1>Atenção à contaminação cruzada</h1><p>Cozinha e refeitório: alunos com alergia alimentar</p></div></div>
-<div class="pzkw"><img src="${CCI.warn}" alt=""><div>${esc(X.intro)}</div></div>
+<div class="pzkt"><img src="${CCI.c[3][0]}" alt="Prevenir a contaminação de alergénios"><div><div class="pzkw"><img src="${CCI.warn}" alt=""><div>${esc(X.intro)}</div></div><h2>🔎 Alergénios escondidos</h2><ul>${hid.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
 <div class="pzkg">${[0,1,2,4].map(cd).join("")}</div>
-<div class="pzki"><img src="${CCI.c[3][0]}" alt="Prevenir a contaminação de alergénios"><div><h2>🔎 Alergénios escondidos</h2><ul>${hid.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="pzgo">Em caso de dúvida, não servir.</div><div class="pz112">📞 Reação grave? Ligue 112</div></div></div>`}
+<div class="pzkb"><div class="pzgo">Em caso de dúvida, não servir.</div><div class="pz112">📞 Reação grave? Ligue 112</div></div>`}
 function poster(k){
 const lg=$("link[rel=icon]").href;let h="";
 if(k.startsWith("sala:"))h=salaPoster(k.slice(5));
@@ -334,7 +350,8 @@ else if(k==="sinais"){const RX=D.find(a=>a.id==="reacao");
 h=`<div class="pzh" style="background:#b3261e"><span class="em">🚨</span><div><h1>Reação alérgica grave</h1><p>Sinais de alerta e o que fazer</p></div></div><div class="pzsig">${SYM.map((g,i)=>`<div><img src="${SI[i]}" alt=""><p>${g.map(esc).join(" · ")}</p></div>`).join("")}</div><h2>O que fazer</h2><ol>${RX.s[0][1].map(i=>`<li>${esc(i)}</li>`).join("")}</ol><div class="pz112">📞 Ligue 112 e diga “anafilaxia”</div>`}
 else if(k==="qr"){h=`<div class="pzh" style="background:#2e7d4f"><img src="${lg}" alt=""><div><h1>Alergias alimentares</h1><p>Guia rápido de consulta</p></div></div><div class="pzqr"><h2>Aponte a câmara do telemóvel</h2><div class="big">${QRS}</div><p><b>${SITE}</b></p><p>Sinais de reação grave, uso da caneta de adrenalina, alimentos a evitar por alergia e contaminação cruzada.</p><div class="pz112">Reação grave? Ligue 112</div></div>`}
 else{const P=k==="anapen",c=P?"#3d5a99":"#2e7d4f";
-h=`<div class="pzh" style="background:${c}"><span class="em">${P?PI_A:PI_E}</span><div><h1>Como usar o ${P?"Anapen®":"EpiPen®"}</h1><p>Caneta de adrenalina</p></div></div><div class="pzg">${PENS[k].map(s=>`<div class="pzs${s.call?" call":""}${s.t==="Depois de usar"?" wide":""}">${s.m!=null?`<img src="${PM[s.m]}" alt="">`:""}<div><b>${esc(s.t)}</b><p>${esc(s.x)}</p></div></div>`).join("")}</div>`}
+const st=PENS[k],pi=st.find(s=>s.m!=null);
+h=`<div class="pzh pzph" style="background:${c}"><span class="pzpi"><img src="${PM[pi.m]}" alt=""></span><div><h1>Como usar o ${P?"Anapen®":"EpiPen®"}</h1><p>Caneta de adrenalina: passo a passo</p></div></div><div class="pzpg">${st.map(s=>{const w=!P&&s.t==="Depois de usar";return`<div class="pzp${s.call?" call":""}${w?" wide":""}">${s.m!=null?`<img src="${PM[s.m]}" alt="">`:`<div class="pz1">📞 112</div>`}<div><b>${esc(s.t)}</b><p>${esc(s.x)}</p></div></div>`}).join("")}</div>`}
 let el=$("#poster");if(!el){el=document.createElement("div");el.id="poster";document.body.appendChild(el)}
 const sl=k.startsWith("sala:"),ce=k==="sala:celiaca",kz=k==="cozinha";el.innerHTML=`<div class="pz${sl?" pzc":""}${kz?" pzk":""}">${h}${k==="qr"?"":pzf(kz?"no referencial DGE/DGS (2012), no Regulamento Alergia Alimentar na Escola (2022) e na apresentação “Alergia alimentar na escola”":ce?"nos 3P da Associação Portuguesa de Celíacos (2023) e no Regulamento Alergia Alimentar na Escola (2022)":sl?"no referencial DGE/DGS (2012), no Regulamento Alergia Alimentar na Escola (2022) e nas brochuras do EpiPen® e do Anapen®":"")}</div>`;setTimeout(()=>print(),200)}
 const SIC={[EX]:"⛔",[PR]:"🍳",[PA]:"🏷️",[RO]:"🔎","Alimentos que contêm glúten":"⛔","Alimentos que podem conter glúten":"⚠️","Alimentos que não contêm glúten":"✅","O que fazer em caso de ingestão acidental":"🚨","Alergias mais associadas à anafilaxia":"📌","Como usar o auto-injetor EpiPen®":PI_E,"Como usar o Anapen®":PI_A,"Depois de usar":"🧍","Sinais de reação alérgica grave (anafilaxia)":"⚠️","Perguntas frequentes":"❓","Conservação e verificação":"🌡️","Dose, verificação e conservação":"🌡️","Cuidados na preparação e distribuição":"🧼","Alergénios escondidos":"🔎","Proibidos: contêm glúten":"⛔","Perigosos: podem conter glúten":"⚠️","Permitidos: naturalmente sem glúten":"✅","Como ler o rótulo":"🏷️","Cuidados na escola":"🏫"};
@@ -343,7 +360,7 @@ const CCA=["Lavar as mãos","Utensílios separados","Óleo e água de cozedura",
 const ccCards=items=>'<div class="ccg">'+items.map((t,i)=>{const[m,b,f]=CCI.c[i]||["📋","no"];return'<div class="ccc '+b+'">'+(m.startsWith("data:")?'<img class="ph'+(f?" full":"")+'" src="'+m+'" alt="'+CCA[i]+'" loading="lazy">':'<div class="em" aria-hidden="true">'+m+"</div>")+(f?"":'<img class="bd" src="'+CCI[b]+'" alt="'+(b==="ok"?"Fazer":"Não fazer")+'">')+'<p>'+esc(t)+"</p></div>"}).join("")+"</div>";
 function detail(a){
 out.style.setProperty("--c",COL[a.id]||"#1f7a70");
-const CC=a.id==="contaminacao";let h='<section class="hero'+(CC?" ccx":"")+'">'+(CC?'<img src="'+CCI.hero+'" alt="">':"")+'<span class="big">'+ico(a)+"</span><h2>"+esc(a.n)+"</h2>"+(a.intro?"<p>"+esc(a.intro)+"</p>":"")+"</section>"+(PB[a.id]||"")+(SALA[a.id]?'<button class="pzbtn" onclick="poster(\'sala:'+a.id+'\')">🖨️ Imprimir cartaz para a sala de aula</button>':"")+(a.id==="contaminacao"?'<button class="pzbtn" onclick="poster(\'cozinha\')">🖨️ Imprimir cartaz para a cozinha</button>':"")+(a.id==="cartazes"?CZ():"")+(a.id==="celiaca"?'<div class="p3"><button class="r sel" onclick="p3s(0)" aria-pressed="true"><b>⛔ Proibidos</b>Contêm glúten. Nunca dar.</button><button class="w" onclick="p3s(1)" aria-pressed="false"><b>⚠️ Perigosos</b>Podem conter. Ler o rótulo.</button><button class="g" onclick="p3s(2)" aria-pressed="false"><b>✅ Permitidos</b>Sem glúten por natureza.</button></div><div id="p3box"></div><div class="gold"><span>🥇</span><div><b>Regra de ouro do celíaco:</b> em caso de dúvida, não dar.</div></div>':"")+(CC?'<div class="ccw"><img src="'+CCI.warn+'" alt="Atenção"><div><b>Atenção:</b> a este fenómeno chama-se contaminação cruzada e pode ter consequências graves.</div></div>':"");
+const CC=a.id==="contaminacao";let h='<section class="hero'+(CC?" ccx":"")+'">'+(CC?'<img src="'+CCI.hero+'" alt="">':"")+'<span class="big">'+ico(a)+"</span><h2>"+esc(a.n)+"</h2>"+(a.intro?"<p>"+esc(a.intro)+"</p>":"")+"</section>"+(PB[a.id]||"")+(a.id==="cartazes"?CZ():"")+(a.id==="celiaca"?'<div class="p3"><button class="r sel" onclick="p3s(0)" aria-pressed="true"><b>⛔ Proibidos</b>Contêm glúten. Nunca dar.</button><button class="w" onclick="p3s(1)" aria-pressed="false"><b>⚠️ Perigosos</b>Podem conter. Ler o rótulo.</button><button class="g" onclick="p3s(2)" aria-pressed="false"><b>✅ Permitidos</b>Sem glúten por natureza.</button></div><div id="p3box"></div><div class="gold"><span>🥇</span><div><b>Regra de ouro do celíaco:</b> em caso de dúvida, não dar.</div></div>':"")+(CC?'<div class="ccw"><img src="'+CCI.warn+'" alt="Atenção"><div><b>Atenção:</b> a este fenómeno chama-se contaminação cruzada e pode ter consequências graves.</div></div>':"");
 a.s.forEach(([t,items,x],n)=>{const ex=t===EX||x===1,xc=typeof x==="string"?" "+x:"";const P3=a.id==="celiaca"&&n<3;h+='<details class="sec'+(ex?" ex":"")+xc+'"'+(P3?' id="p3-'+n+'"'+(n?" hidden":""):"")+((a.info||n===0||ex||P3)?" open":"")+'><summary><span class="si">'+(SIC[t]||"📋")+"</span><h3>"+esc(t)+"</h3>"+(a.info?"":"<em>"+items.length+"</em>")+"</summary>"+(CC&&n===0?ccCards(items):"<ul>"+items.map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>")+"</details>"});
 if(!a.nosym)h+='<details class="sec sy"><summary><span class="si">🩺</span><h3>Sintomas mais comuns</h3></summary><div class="figs">'+SYM.map((g,i)=>'<div class="fig"><img src="'+SI[i]+'" alt=""><p>'+g.map(esc).join(" · ")+"</p></div>").join("")+"</div></details>";
 if(a.src)h+='<p class="srcn">'+esc(a.src)+"</p>";
@@ -354,7 +371,7 @@ const id=location.hash.slice(1),k=norm(q.value.trim());
 if(!k){const a=D.find(x=>x.id===id);if(a)return detail(a);
 const T=a=>'<button class="tile" style="--c:'+COL[a.id]+'" onclick="show(\''+a.id+'\')"><span>'+ico(a)+"</span>"+esc(a.n)+"</button>";
 const RX=D.find(a=>a.id==="reacao");
-const SOS='<details class="sosd"><summary class="sos"><span>🚨</span><div><b>Reação grave? Ligue 112</b><small>Toque para ver os sintomas e o que fazer</small></div></summary><div class="sosp"><h3>Sinais de reação grave</h3><div class="figs">'+SYM.map((g,i)=>'<div class="fig"><img src="'+SI[i]+'" alt=""><p>'+g.map(esc).join(" · ")+"</p></div>").join("")+'</div><h3>O que fazer</h3><ul class="todo">'+RX.s[0][1].map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>"+PB.reacao+'<p class="mut">'+esc(RX.s[1][0])+": "+esc(RX.s[1][1][0])+"</p></div></details>";
+const SOS='<details class="sosd"><summary class="sos"><span>🚨</span><div><b>Reação grave? Ligue 112</b><small>Toque para ver os sintomas e o que fazer</small></div></summary><div class="sosp"><h3>Sinais de reação grave</h3><div class="figs">'+SYM.map((g,i)=>'<div class="fig"><img src="'+SI[i]+'" alt=""><p>'+g.map(esc).join(" · ")+"</p></div>").join("")+'</div><h3>O que fazer</h3><ul class="todo">'+RX.s[0][1].map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>"+'<p class="mut">'+esc(RX.s[1][0])+": "+esc(RX.s[1][1][0])+"</p></div></details>";
 const R=a=>{const pn=a.id==="epipen"||a.id==="anapen";return'<button class="row'+(pn?" pen":"")+'" style="--c:'+COL[a.id]+'" onclick="'+(pn?"penOpen(\'"+a.id+"\')":"show(\'"+a.id+"\')")+'"><span>'+ico(a)+"</span><b>"+esc(a.n)+"</b><i>›</i></button>"};
 const PN=a=>a.id==="epipen"||a.id==="anapen";out.innerHTML=SOS+'<div class="rows" style="margin-top:12px">'+D.filter(PN).map(R).join("")+'</div><h3 class="grp">Prevenção e cartazes</h3><div class="rows">'+D.filter(a=>a.info&&a.id!=="reacao"&&!PN(a)).map(R).join("")+"</div>";return}
 let h="",n=0;
