@@ -383,5 +383,122 @@ function dock(){const d=$("#dock"),det=!q.value.trim()&&D.some(a=>a.id===locatio
 $("#deco").innerHTML=D.filter(a=>LB[a.id]).map(a=>'<button style="--c:'+COL[a.id]+'" onclick="show(\''+a.id+'\')" aria-label="'+esc(a.n)+'"><span>'+ico(a)+"</span><b>"+LB[a.id]+"</b></button>").join("");
 q.addEventListener("input",render);addEventListener("hashchange",render);render();
 </script>
+<style>
+/* modo apresentação em PC (ecrã grande), como na app da diabetes */
+#presb{display:none;margin-left:auto;gap:8px;flex:none}
+#presb button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+#presb button:hover{background:rgba(255,255,255,.3)}
+body.pcw #presb{display:flex}
+body.pres #presb .ps{background:#fff;color:#2e7d4f}
+body.pres{font-size:20px}
+body.pres.sub{margin:0;color:var(--tx)}
+body.pres .top{border-radius:0;margin:0;padding:8px 24px}
+body.pres .top .in{max-width:1100px}
+body.pres .top .logo{height:44px;width:44px}
+body.pres .top h1{font-size:1.3rem!important}
+body.pres .top p{font-size:.75rem}
+body.pres .picker{border-radius:0;padding:10px 24px 2px}
+body.pres .deco{grid-template-columns:repeat(8,1fr);max-width:1100px}
+body.pres .phint{margin:4px 0 0}
+body.pres .sbox{max-width:1100px}
+body.pres .sbar{padding:6px 24px 12px}
+body.pres.pdet .sbar{display:none}
+body.pres main{max-width:1100px;padding:12px 24px 64px}
+body.pres .dock{display:none}
+body.pres.phome .rows{grid-template-columns:1fr 1fr}
+body.pres .hero:not(.ccx){display:flex;gap:18px;align-items:center;padding:12px 20px;margin:6px 0 12px}
+body.pres .hero .big{flex:none}.hero .ptx{flex:1;min-width:0}.hero .ptx p{margin-top:4px}
+body.pres .hero h2{margin:0;font-size:1.7rem}
+body.pres .hero.ccx{padding:12px 20px;margin:6px 0 12px}
+body.pres .hero.ccx>img{width:84px;height:84px}
+body.pres .sec ul:has(li+li){columns:2;column-gap:36px;padding-bottom:10px}
+body.pres .sec li{break-inside:avoid}
+body.pres .sec.sy .figs,body.pres .sosp .figs{grid-template-columns:repeat(4,1fr)}
+body.pres .ccg{grid-template-columns:repeat(3,1fr)}
+body.pres .go{display:inline-flex;width:auto;min-width:48%;margin:4px 8px 4px 0;padding:10px 22px}
+.pbar{display:none}
+body.pres.pdet .pbar{display:flex;gap:10px;margin:0 0 4px}
+.pbar button{border-radius:12px;padding:8px 16px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;border:2px solid #1f5fbf;background:var(--card);color:#1f5fbf}
+.pbar button+button{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.pgi{float:right;font-size:1rem;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px;margin-left:10px}
+.pgc{display:block;margin:12px 0 0 auto;padding:12px 26px;border:0;border-radius:14px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
+body.pres.pdet main>.note,body.pres.pdet main>p{display:none}
+.kb{display:none;position:fixed;right:14px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;border-radius:8px;padding:6px 10px;z-index:9}
+body.pres .kb{display:block}
+.pnav{display:none}
+body.pres .pnav{display:block}
+.pnav button{position:fixed;top:50%;transform:translateY(-50%);z-index:12;width:52px;height:52px;border-radius:50%;border:0;background:rgba(46,125,79,.85);color:#fff;font-size:34px;line-height:48px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pnav button:first-child{left:10px}.pnav button:last-child{right:10px}.pnav button:hover{background:#2e7d4f}
+body.pres .ov .stage,body.pres .ov .nav{max-width:1100px}
+body.pres .ov .stage img{max-height:52dvh}
+body.pres .ov h2{font-size:2rem}body.pres .ov .stage p{font-size:1.45rem}
+body.pres .ov .bar{padding:10px 24px;font-size:1.1rem}
+body.pres .ov .stage video{max-height:70dvh}
+</style>
+<div class="kb">→ seguinte · ← anterior · I início</div>
+<script>
+(function(){
+const B=document.body,O=document.getElementById("out"),ORD=Object.keys(LB);
+const big=()=>innerWidth>=900&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+let want=sessionStorage.getItem("pres")!=="0",PG=0,NP=1,PAGES=[],TOEND=false;
+const on=()=>B.classList.contains("pres");
+// botões no cabeçalho
+const hb=document.createElement("div");hb.id="presb";
+hb.innerHTML='<button type="button" class="fs">⛶ Ecrã inteiro</button><button type="button" class="ps"></button>';
+document.querySelector(".top .in").appendChild(hb);
+const FS=hb.querySelector(".fs"),PS=hb.querySelector(".ps");
+function lbl(){PS.textContent=on()?"✕ Sair":"▶ Apresentar";FS.style.display=on()?"":"none";FS.textContent=document.fullscreenElement?"⛶ Sair do ecrã inteiro":"⛶ Ecrã inteiro"}
+FS.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{})}};
+PS.onclick=()=>{want=!on();sessionStorage.setItem("pres",want?"1":"0");if(!want&&document.fullscreenElement)document.exitFullscreen();mode()};
+document.addEventListener("fullscreenchange",()=>{lbl();setTimeout(re,300)});
+function mode(){B.classList.toggle("pcw",big());const p=want&&big();if(p!==on()){B.classList.toggle("pres",p);if(!p)reset()}lbl();re()}
+// navegação
+const pn=document.createElement("div");pn.className="pnav";pn.innerHTML='<button type="button" aria-label="Anterior">‹</button><button type="button" aria-label="Seguinte">›</button>';
+pn.children[0].onclick=()=>prv();pn.children[1].onclick=()=>nxt();B.appendChild(pn);
+const cur=()=>{const id=location.hash.slice(1);return !q.value.trim()&&D.some(a=>a.id===id)?id:null};
+function go(id,end){TOEND=!!end;show(id)}
+function nxt(){const st=O.getBoundingClientRect();if(st.bottom>innerHeight+20){scrollBy(0,innerHeight*.7);return}
+ if(PG<NP-1){PG++;apply();return}const id=cur(),i=ORD.indexOf(id);if(i>=0&&i<ORD.length-1)go(ORD[i+1]);}
+function prv(){if(scrollY>40){scrollBy(0,-innerHeight*.7);return}if(PG>0){PG--;apply();return}
+ const id=cur();if(!id)return;const i=ORD.indexOf(id);if(i>0)go(ORD[i-1],true);else home()}
+window.presNext=nxt;window.presPrev=prv;
+addEventListener("keydown",e=>{if(!on()||e.altKey||e.ctrlKey||e.metaKey||document.getElementById("ov"))return;const t=(e.target&&e.target.tagName)||"";if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;const k=e.key;
+ if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="ArrowDown"){nxt();e.preventDefault()}
+ else if(k==="ArrowLeft"||k==="PageUp"||k==="ArrowUp"||k==="Backspace"){prv();e.preventDefault()}
+ else if(k==="i"||k==="I"||k==="Home"){home();e.preventDefault()}});
+document.addEventListener("click",e=>{if(on()&&e.target.closest&&e.target.closest("button,summary"))setTimeout(()=>{const a=document.activeElement;if(a&&a.blur&&(a.tagName==="BUTTON"||a.tagName==="SUMMARY"))a.blur()},0)},true);
+// páginas: o cabeçalho da ficha fica sempre; o resto divide-se em páginas que cabem no ecrã
+function units(){return [...O.children].filter(x=>!x.classList.contains("hero")&&!x.classList.contains("pbar")&&!x.classList.contains("pgc"))}
+function reset(){units().forEach(x=>x.style.display="");O.querySelectorAll(".pbar,.pgc,.pgi").forEach(x=>x.remove());PAGES=[];PG=0;NP=1}
+function h(x){const s=getComputedStyle(x);return x.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom)}
+function paginate(){const U=units();U.forEach(x=>x.style.display="");scrollTo(0,0);
+ if(!U.length){PAGES=[[]];return}
+ const avail=innerHeight-U[0].getBoundingClientRect().top-90;
+ // blocos: avisos, botões e introduções curtas ficam juntos com o que vem a seguir
+ const G=[];let pend=[];U.forEach((x,i)=>{pend.push(x);const small=!x.matches("details.sec")&&h(x)<180&&i<U.length-1;if(!small){G.push(pend);pend=[]}});if(pend.length)G.push(pend);
+ PAGES=[[]];let s=0;G.forEach(g=>{const hx=g.reduce((a,y)=>a+h(y),0),P=PAGES[PAGES.length-1];if(P.length&&s+hx>avail){PAGES.push([]);s=0}PAGES[PAGES.length-1].push(...g);s+=hx});
+ for(let t=PAGES.length-1;t>0;t--)if(PAGES[t].every(y=>y.classList.contains("srcn"))){PAGES[t-1]=PAGES[t-1].concat(PAGES[t]);PAGES.splice(t,1)}}
+function apply(){NP=PAGES.length;if(PG>=NP)PG=NP-1;const U=units();U.forEach(x=>x.style.display="none");(PAGES[PG]||[]).forEach(x=>x.style.display="");
+ O.querySelectorAll(".pgc,.pgi").forEach(x=>x.remove());const hero=O.querySelector(".hero h2");
+ if(NP>1&&hero){const i=document.createElement("span");i.className="pgi";i.textContent=(PG+1)+" / "+NP;hero.appendChild(i)}
+ const id=cur(),k=ORD.indexOf(id),last=PG===NP-1;let lb=null;
+ if(!last)lb="Continua ›";else if(k>=0&&k<ORD.length-1)lb="Seguinte: "+LB[ORD[k+1]]+" ›";
+ if(lb){const c=document.createElement("button");c.type="button";c.className="pgc";c.textContent=lb;c.onclick=nxt;O.appendChild(c)}
+ scrollTo(0,0)}
+function re(){const id=cur();B.classList.toggle("pdet",on()&&!!id);B.classList.toggle("phome",on()&&!id&&!q.value.trim());
+ if(!on()){reset();return}if(!id){reset();return}
+ if(!O.querySelector(".pbar")){const b=document.createElement("div");b.className="pbar";b.innerHTML='<button type="button">← Anterior</button><button type="button">⌂ Início</button>';b.children[0].onclick=prv;b.children[1].onclick=()=>home();O.prepend(b)}
+ O.querySelectorAll("details.sec").forEach(d=>{if(!d.hidden)d.open=true});
+ const hr=O.querySelector(".hero:not(.ccx)");if(hr&&!hr.querySelector(".ptx")){const w=document.createElement("div");w.className="ptx";hr.querySelectorAll(":scope>h2,:scope>p").forEach(e=>w.appendChild(e));hr.appendChild(w)}
+ const im=[...O.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0);const was=id;
+ if(document.fonts)im.push(document.fonts.ready);Promise.all(im).then(()=>requestAnimationFrame(()=>{if(cur()!==was)return;O.querySelectorAll(".pgc,.pgi").forEach(x=>x.remove());paginate();if(TOEND){PG=PAGES.length-1;TOEND=false}else PG=Math.min(PG,PAGES.length-1);apply()}))}
+let LAST=null;function after(){const id=cur();if(id!==LAST){PG=0;LAST=id}re()}
+const r0=render;render=function(){r0();after()};
+addEventListener("hashchange",after);q.addEventListener("input",after);
+const p0=p3s;p3s=function(n){p0(n);if(on())re()};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(mode,250)});
+mode();
+})();
+</script>
 </body>
 </html>
