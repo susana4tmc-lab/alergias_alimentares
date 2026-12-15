@@ -554,6 +554,8 @@ body.pres .go{display:inline-flex;width:auto;min-width:48%;margin:4px 8px 4px 0;
 body.pres.pdet .pbar{display:flex;gap:10px;margin:0 0 4px}
 .pbar button{border-radius:12px;padding:8px 16px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;border:2px solid #1f5fbf;background:var(--card);color:#1f5fbf}
 .pbar button+button{background:#2e7d4f;border-color:#2e7d4f;color:#fff}
+.pbar .pba{background:#0b6e7f!important;border-color:#0b6e7f!important}
+body.pres.pdet .pbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;margin:0}
 .pgi{float:right;font-size:1rem;font-weight:700;color:#fff;background:rgba(0,0,0,.28);border-radius:999px;padding:3px 12px;margin-left:10px}
 .pgc{display:block;margin:12px 0 0 auto;padding:12px 26px;border:0;border-radius:14px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
 body.pres.pdet main>.note,body.pres.pdet main>p{display:none}
@@ -621,7 +623,7 @@ function apply(){NP=PAGES.length;if(PG>=NP)PG=NP-1;const U=units();U.forEach(x=>
  scrollTo(0,0)}
 function re(){const id=cur();B.classList.toggle("pdet",on()&&!!id);B.classList.toggle("phome",on()&&!id&&!q.value.trim());
  if(!on()){reset();return}if(!id){reset();return}
- if(!O.querySelector(".pbar")){const b=document.createElement("div");b.className="pbar";b.innerHTML='<button type="button">← Anterior</button><button type="button">⌂ Início</button>';b.children[0].onclick=prv;b.children[1].onclick=()=>home();O.prepend(b)}
+ if(!O.querySelector(".pbar")){const b=document.createElement("div");b.className="pbar";b.innerHTML='<button type="button">← Anterior</button><button type="button">⌂ Início</button>'+(APR.includes(id)?'<button type="button" class="pba">📚 Menu Aprender</button>':'');b.children[0].onclick=prv;b.children[1].onclick=()=>home();if(b.children[2])b.children[2].onclick=()=>show("aprender");O.prepend(b)}
  O.querySelectorAll("details.sec").forEach(d=>{if(!d.hidden)d.open=true});
  const hr=O.querySelector(".hero:not(.ccx)");if(hr&&!hr.querySelector(".ptx")){const w=document.createElement("div");w.className="ptx";hr.querySelectorAll(":scope>h2,:scope>p").forEach(e=>w.appendChild(e));hr.appendChild(w)}
  const im=[...O.querySelectorAll("img")].map(i=>i.decode?i.decode().catch(()=>{}):0);const was=id;
